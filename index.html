@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DUTTA PAY — Smart UPI QR Payments for Merchants</title>
+<meta name="description" content="Accept UPI payments with amount-specific QR codes, merchant branding and simple payment tracking. Create your DUTTA PAY merchant account.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://duttapay.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DUTTA PAY">
+<meta property="og:title" content="DUTTA PAY — Smart UPI QR Payments for Merchants">
+<meta property="og:description" content="Accept UPI payments with amount-specific QR codes, merchant branding and simple payment tracking.">
+<meta property="og:url" content="https://duttapay.vercel.app/">
+<meta property="og:image" content="https://i.ibb.co/C5Y5v0Sj/file-000000001d78820898be899d1cd5a30d.png">
+<meta property="og:image:alt" content="DUTTA PAY preview image">
+<meta name="twitter:image" content="https://i.ibb.co/C5Y5v0Sj/file-000000001d78820898be899d1cd5a30d.png">
+<meta name="twitter:image:alt" content="DUTTA PAY preview image">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DUTTA PAY — Smart UPI QR Payments for Merchants">
+<meta name="twitter:description" content="Accept UPI payments with amount-specific QR codes, merchant branding and simple payment tracking.">
+<link id="favicon" rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233a22f5%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23ff1f8e%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffb400%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22url%28%23g%29%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ED%3C/text%3E%3C/svg%3E">
+<script>try{var b=JSON.parse(localStorage.getItem("dp_brand")||"{}");if(b.favicon)document.getElementById("favicon").href=b.favicon}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#150d38;--ink2:#2a2152;--muted:#6d6892;--bg:#f5f3ff;--line:#e5e0fa;--a1:#3a22f5;--a2:#9b1fe8;--a3:#ff1f8e;--a4:#ff4a1c;--a5:#ffb400;--grad:linear-gradient(100deg,#3a22f5 0%,#9b1fe8 30%,#ff1f8e 58%,#ff4a1c 80%,#ffb400 100%);--grad2:linear-gradient(135deg,#3a22f5,#9b1fe8 55%,#ff1f8e);--good:#0e8a5f;--bad:#e0243f;--deep:#2a15b5}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:hidden;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60vmax 50vmax at 6% -12%,#3a22f524,transparent 60%),radial-gradient(50vmax 40vmax at 104% 8%,#ff1f8e1c,transparent 60%),radial-gradient(50vmax 40vmax at 55% 112%,#ffb40026,transparent 60%)}
+h1,h2,.stat,.price,.brandtext,.amt,.stepno{font-family:Unbounded,Manrope,system-ui,sans-serif}
+button,input,select,textarea{font:inherit}
+.ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{border:0;cursor:pointer;border-radius:14px;padding:12px 18px;font-weight:800;background:var(--grad2);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 0 var(--deep),0 12px 22px -6px #3a22f55c;transition:transform .12s,box-shadow .12s,filter .15s}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--deep),0 4px 10px -4px #3a22f55c}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none;filter:none}
+button.ghost{background:#fff;color:var(--ink);box-shadow:0 0 0 1.5px var(--line),0 4px 0 var(--line)}
+button.ghost:active{box-shadow:0 0 0 1.5px var(--line),0 1px 0 var(--line)}
+button.outline{background:#fff;color:#d4136f;box-shadow:0 0 0 1.5px #ffc3de,0 4px 0 #ffc3de}
+button.outline:active{box-shadow:0 0 0 1.5px #ffc3de,0 1px 0 #ffc3de}
+button.sm{padding:8px 13px;font-size:13px;border-radius:12px}
+.hidden{display:none!important}
+.muted{color:var(--muted)}.small{font-size:12px}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 1px 0 #fff inset,0 22px 40px -22px #2a1a8a40}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.grid>*{min-width:0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.field{display:grid;gap:6px;margin:14px 0}.field>label{font-size:13px;color:var(--muted);font-weight:700}
+.inp{position:relative;display:flex;align-items:center}
+.inp>.ic{position:absolute;left:14px;color:#9a93c4;pointer-events:none}
+.inp input,.inp select{padding-left:44px}
+.inp .eye{position:absolute;right:6px;background:transparent;color:#8a83b3;box-shadow:none;padding:8px;border-radius:10px}
+.inp .eye:hover{background:#f1edff;transform:none}.inp .eye:active{transform:none;box-shadow:none}
+input,select,textarea{width:100%;padding:13px 15px;border-radius:14px;background:#fff;color:var(--ink);border:1.5px solid #ddd8f7;outline:none;font-size:16px;box-shadow:inset 0 2px 4px #2a1a8a0d;transition:border-color .15s,box-shadow .15s}
+textarea{resize:vertical;min-height:84px;line-height:1.5}
+input:focus,select:focus,textarea:focus{border-color:var(--a2);box-shadow:0 0 0 4px #9b1fe826}
+input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--a2);box-shadow:none}
+input[type=file]{display:none}
+a{color:var(--a2);font-weight:700}
+.notice{padding:12px 15px;border-radius:14px;background:#f6f4ff;border:1px solid var(--line);margin:14px 0;font-size:14px}
+.notice.error{background:#fff1f4;border-color:#ffc9d3;color:#b81c36}.notice.success{background:#effaf5;border-color:#c5ebd9;color:var(--good)}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:800;letter-spacing:.3px;background:#f0edff;color:#463c80}
+.badge.good{background:#e5f7ee;color:var(--good)}.badge.bad{background:#ffe8ee;color:#d01f45}.badge.warn{background:#fff3da;color:#9a5a00}
+.circle{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#f1edff;color:var(--a2);display:inline-flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 0 0 2px #dcd3ff,0 8px 16px -8px #3a22f580;flex:none;overflow:hidden;font-weight:800}
+.circle.lg{width:96px;height:96px;font-size:30px}.circle.xs{width:36px;height:36px;font-size:13px}
+.circle .ic{width:45%;height:45%}
+.stat{font-size:clamp(17px,4.6vw,21px);font-weight:700;line-height:1.3;background:var(--grad2);-webkit-background-clip:text;background-clip:text;color:transparent;overflow-wrap:anywhere}
+.qrbox{background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box;border:2.5px solid transparent;padding:14px;border-radius:22px;display:inline-block;text-align:center;box-shadow:0 26px 40px -24px #3a22f566}
+.qrbox canvas{width:min(260px,70vw);height:auto;display:block;margin:6px auto}
+.brandtext{font-weight:800;font-size:19px;letter-spacing:.4px;font-style:italic;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+@keyframes pane{from{opacity:0;transform:perspective(900px) rotateX(-8deg) translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.wrap{max-width:1100px;margin:auto;padding:18px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 18px;background:#ffffffd9;border-bottom:1px solid var(--line);position:sticky;top:0;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:5}
+.brand{display:flex;align-items:center;min-height:42px;cursor:pointer}
+.brand img{height:38px;width:auto;max-width:min(52vw,260px);display:block}
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:28px;align-items:center;padding:30px 0 18px}
+.hero h1{font-size:clamp(29px,5.6vw,52px);line-height:1.1;letter-spacing:-.02em;margin:0 0 16px;font-weight:800}
+.lede{font-size:17px;color:var(--muted);max-width:46ch;margin:0 0 24px}
+.stage{position:relative;height:440px;perspective:1100px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.scene{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease-out}
+.floor{position:absolute;left:-25%;right:-25%;bottom:18px;height:280px;transform-origin:50% 100%;transform:rotateX(74deg) translateZ(-120px);background:repeating-linear-gradient(90deg,#9b1fe838 0 1.5px,transparent 1.5px 46px),repeating-linear-gradient(0deg,#9b1fe838 0 1.5px,transparent 1.5px 46px);-webkit-mask-image:linear-gradient(transparent,#000 45%,transparent);mask-image:linear-gradient(transparent,#000 45%,transparent)}
+.shadow{position:absolute;left:50%;top:50%;width:250px;height:44px;margin:-22px 0 0 -125px;transform:translateY(212px) rotateX(70deg);background:radial-gradient(#2a1a8a66,transparent 70%);animation:shd 6s ease-in-out infinite}
+@keyframes shd{50%{transform:translateY(212px) rotateX(70deg) scale(.82);opacity:.7}}
+.float{position:absolute;left:50%;top:48%;width:0;height:0;transform-style:preserve-3d;scale:var(--sc,1);animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -14px}}
+.slab{position:absolute;width:250px;height:336px;left:-125px;top:-168px;transform-style:preserve-3d;animation:sway 10s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotateY(-26deg) rotateX(7deg)}50%{transform:rotateY(18deg) rotateX(-4deg)}}
+.layers{position:absolute;inset:0;transform-style:preserve-3d}
+.layers i{position:absolute;inset:0;border-radius:26px;background:linear-gradient(180deg,#7a63ff,#ff3fa0 70%,#ff8a1c)}
+.face{position:absolute;inset:0;border-radius:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.f-front{transform:translateZ(9px);background:#fff;padding:18px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;box-shadow:inset 0 0 0 1px #ece7ff}
+.f-front .head{align-self:stretch;display:flex;justify-content:space-between;align-items:center}
+.mini{font-family:Unbounded,sans-serif;font-size:11px;font-style:italic;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chip{font-size:10px;font-weight:800;padding:2px 8px;border-radius:20px;background:#f1edff;color:var(--a2)}
+.fakeqr{position:relative;width:172px;height:172px;margin:8px auto 4px;display:grid;grid-template-columns:repeat(11,1fr);gap:2px}
+.fakeqr i{background:#f1eefc;border-radius:2px}.fakeqr i.on{background:var(--ink)}
+.fakeqr b{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--grad2);color:#fff;font:800 14px Unbounded,sans-serif;display:flex;align-items:center;justify-content:center;border:4px solid #fff}
+.amt{font-size:22px;font-weight:700}
+.f-back{transform:rotateY(180deg) translateZ(9px);background:var(--grad);display:flex;align-items:center;justify-content:center;color:#ffffffee;font:italic 800 96px Unbounded,sans-serif}
+#coins{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.cpos{position:absolute;width:var(--s);height:var(--s);transform-style:preserve-3d}
+.coin{position:absolute;inset:0;transform-style:preserve-3d;animation:cspin var(--d) linear infinite}
+@keyframes cspin{to{transform:rotateY(360deg)}}
+.coin i{position:absolute;inset:0;border-radius:50%;background:#c46a00;display:flex;align-items:center;justify-content:center;font:800 calc(var(--s)*.5) Unbounded,sans-serif;color:#9a4d00;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.coin i.t{background:radial-gradient(circle at 30% 28%,#fff3ab,#ffb400 48%,#ff6a1c)}
+.coin i.bt{background:radial-gradient(circle at 70% 28%,#fff3ab,#ffb400 48%,#ff6a1c)}
+.payclock{display:inline-block;margin:4px 0 8px;padding:6px 14px;border-radius:30px;background:#f1edff;color:#5a24b8;font-weight:700}
+.payclock b{font-size:17px;margin-left:6px}
+.section{margin-top:42px}.section h2{font-size:clamp(21px,4vw,30px);margin:0 0 18px;line-height:1.2}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.steps .card{margin:0}
+.stepno{font-size:36px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:block;line-height:1.1}
+.steps h3{margin:8px 0 4px;font-size:17px}.steps p{margin:0}
+.tilt{transition:transform .18s ease-out,box-shadow .18s;will-change:transform}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .2s;background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),#ffffff80,transparent 60%)}
+.tilt:hover::after{opacity:1}
+.band,.promo{border-radius:28px;color:#fff;background:linear-gradient(135deg,#150d38,#2c1c7c);position:relative;overflow:hidden;border:0}
+.band{margin:42px 0 8px;padding:34px 28px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.band h2{color:#fff;margin:0 0 6px;font-size:clamp(20px,3.6vw,28px)}.band p{margin:0;color:#cfc8f5;max-width:52ch}
+.band::after,.promo::after{content:"";position:absolute;right:-60px;top:-80px;width:240px;height:240px;border-radius:50%;background:var(--grad);filter:blur(46px);opacity:.55;pointer-events:none}
+.band>*,.promo>*{position:relative;z-index:1}
+.promo h3{color:#fff}.promo .muted{color:#cfc8f5}
+.authcard{max-width:480px;margin:26px auto;animation:pane .45s cubic-bezier(.2,.8,.3,1)}
+.authcard h2{font-size:22px}
+.checkrow{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.apphead{display:flex;align-items:center;gap:14px;margin:6px 0 4px}
+.apphead h2{font-size:19px}
+.tabs{display:flex;gap:8px;margin:16px 0;overflow-x:auto;padding:4px 3px 10px}
+.tabs button{background:#fff;color:var(--ink2);box-shadow:0 0 0 1.5px var(--line),0 3px 0 var(--line);white-space:nowrap}
+.tabs button.active{background:var(--grad2);color:#fff;box-shadow:0 3px 0 var(--deep),0 12px 18px -6px #3a22f55c}
+.tabs button .lb{display:inline}
+.pane-in{animation:pane .4s cubic-bezier(.2,.8,.3,1)}
+.plans{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.plan{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin:0;padding-top:26px;overflow:hidden}
+.plan::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--grad)}
+.plan .circle{width:84px;height:84px;margin-bottom:4px}
+.plan h3{margin:4px 0 0}.plan .desc{white-space:pre-line;color:var(--muted);margin:2px 0}
+.plan .price{font-size:26px;font-weight:800;color:var(--a3)}
+.plan button{width:100%;margin-top:auto}
+.histrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.avwrap{position:relative;display:inline-block}
+.avwrap .edit{position:absolute;right:-4px;bottom:-4px;width:34px;height:34px;padding:0;border-radius:50%;border:3px solid #fff}
+.logoedit{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#whatsappSupport{position:fixed;right:16px;bottom:16px;z-index:20;background:#25D366;color:#fff;text-decoration:none;width:54px;height:54px;border-radius:50%;box-shadow:0 5px 0 #159a49,0 14px 24px -6px #0004;display:none;align-items:center;justify-content:center}
+#whatsappSupport.visible{display:flex}#whatsappSupport .ic{width:32px;height:32px;color:#fff}
+.footer{border-top:1px solid var(--line);padding:22px;color:var(--muted);text-align:center;margin-top:30px}
+.legal{position:fixed;inset:0;background:#fff;color:#000;z-index:90;overflow:auto}
+.legalbar{position:sticky;top:0;background:#fff;border-bottom:1px solid #e5e5e5;padding:10px 12px;display:flex;align-items:center;gap:12px;font-size:17px}
+.legaltext{padding:16px 18px 40px;white-space:pre-wrap;line-height:1.7;font-size:15px;color:#000;max-width:800px;margin:auto;overflow-wrap:anywhere}
+.modal{position:fixed;inset:0;background:#150d38b3;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px;perspective:900px}
+.mbox{background:#fff;border-radius:26px;padding:26px 22px;width:100%;max-width:390px;text-align:center;box-shadow:0 30px 70px -10px #150d3880;animation:pop .45s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes pop{from{opacity:0;transform:rotateX(-42deg) translateY(36px) scale(.9)}}
+.micon{width:64px;height:64px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;background:#e5f7ee;color:var(--good);box-shadow:0 6px 0 #c5e8d6}
+.micon .ic{width:30px;height:30px;stroke-width:2.4}.micon.bad{background:#ffe8ee;color:var(--bad);box-shadow:0 6px 0 #ffcad6}.micon.warn,.micon.load{background:#fff3da;color:#9a5a00;box-shadow:0 6px 0 #ffe2a8}
+.mbox h3{margin:14px 0 4px;font-size:18px}
+.spin{width:28px;height:28px;border:4px solid #f0d9a8;border-top-color:#9a5a00;border-radius:50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.mbtns{display:grid;gap:10px}.mbtns button{width:100%}
+@media(max-width:720px){
+.hero{grid-template-columns:1fr;padding:18px 0 4px;gap:6px}
+.stage{height:370px;--sc:.8}
+.wrap{padding:12px;padding-bottom:104px}
+.brand img{height:34px}
+.tabs{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));margin:0;padding:8px 6px 6px;background:#ffffffeb;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:26px;box-shadow:0 0 0 1px var(--line),0 20px 44px -10px #2a1a8a66;justify-content:space-around;z-index:10;gap:2px;overflow:visible}
+.tabs button{flex:1;flex-direction:column;gap:2px;padding:7px 2px;font-size:10.5px;box-shadow:none;background:transparent;color:var(--muted);border-radius:18px}
+.tabs button:hover{transform:none;filter:none}
+.tabs button.active{background:var(--grad2);color:#fff;box-shadow:0 4px 0 var(--deep);transform:translateY(-8px)}
+#whatsappSupport{bottom:100px}
+.band{padding:26px 20px}
+}
+
+
+.plan.credit::before{background:linear-gradient(90deg,#ff4a1c,#ffb400)}.plan.credit .price{color:var(--a4)}
+.creditrow{padding:10px 0;border-bottom:1px solid var(--line)}.creditrow:last-child{border:0}
+.strip{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 0}
+.strip span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:30px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:13px;box-shadow:0 4px 0 var(--line)}
+.strip i{width:8px;height:8px;border-radius:50%;background:var(--grad2)}
+.abouthead{display:flex;align-items:center;gap:14px;margin-bottom:18px}.abouthead h2{margin:0!important}
+.bang{width:58px;height:58px;border-radius:50%;background:var(--grad2);color:#fff;font:800 30px Unbounded,sans-serif;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 5px 0 var(--deep),0 16px 26px -8px #3a22f580;animation:bang 4.5s ease-in-out infinite}
+@keyframes bang{0%,100%{transform:perspective(400px) rotateY(-24deg)}50%{transform:perspective(400px) rotateY(24deg)}}
+.aboutgrid{display:grid;grid-template-columns:1fr 1.25fr;gap:24px;align-items:start}
+.aboutcopy p{margin:0 0 14px;color:var(--ink2);font-size:16px;max-width:50ch}
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:14px}.trust .card{margin:0;padding:18px}
+.tic{width:44px;height:44px;border-radius:14px;background:var(--grad2);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 var(--deep);margin-bottom:12px}
+.trust h3{margin:0 0 4px;font-size:16px}.trust p{margin:0}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:0 18px;margin:10px 0;box-shadow:0 14px 26px -22px #2a1a8a66}
+.faq summary{cursor:pointer;font-weight:800;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:800 22px Unbounded,sans-serif;color:var(--a2);transition:transform .2s;flex:none}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 16px;color:var(--muted);max-width:70ch}
+@media(max-width:720px){.aboutgrid{grid-template-columns:1fr}.trust{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M10.6 5.1A9.7 9.7 0 0112 5c6 0 10 7 10 7a17 17 0 01-3.2 3.9M6.5 6.6A17 17 0 002 12s4 7 10 7a9.6 9.6 0 004.3-1"/><path d="M3 3l18 18"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></symbol>
+<symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9a2.7 2.7 0 005.3 0 2.7 2.7 0 005.4 0A2.7 2.7 0 0020 9"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM17 20h4M20 17v3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 4H5a1 1 0 00-1 1v14a1 1 0 001 1h4"/><path d="M16 8l4 4-4 4M20 12H9"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 8a2 2 0 002-2h14a2 2 0 002 2v2a2 2 0 000 4v2a2 2 0 00-2 2H5a2 2 0 00-2-2v-2a2 2 0 000-4z"/><path d="M14 7v10"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14c2.5.6 4 2.5 4 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 20h16"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14h2"/></symbol>
+<symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 7.5h7M8.5 11h7M10 7.5c4.5 0 4.5 5 0 5H9l5 4.5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+</defs></svg>
+
+<header class="nav"><div class="brand" id="brand" aria-label="DUTTA PAY"><img id="brandImg" class="hidden" alt="DUTTA PAY"><span id="brandText" class="brandtext">DUTTA PAY</span></div><div class="row" id="navAuth"><button class="ghost sm" id="navLogin">Login</button><button class="sm" id="navJoin">Get Started</button></div></header>
+<script>try{var bb=JSON.parse(localStorage.getItem("dp_brand")||"{}");if(bb.headerLogo){var bi=document.getElementById("brandImg");bi.src=bb.headerLogo;bi.classList.remove("hidden");document.getElementById("brandText").classList.add("hidden")}}catch(e){}</script>
+<main class="wrap">
+<section id="landing">
+<div class="hero"><div>
+<h1>Every payment gets its own QR.</h1>
+<p class="lede">Enter the amount, show a QR with your logo in the centre, and tap Received when the money lands. Each QR expires in 5 minutes, so nobody pays an old amount.</p>
+<div class="row"><button id="heroJoin">Create merchant account</button><button class="ghost" id="heroLogin">Sign in</button></div></div>
+<div class="stage" id="stage" aria-hidden="true"><div class="scene" id="scene"><div class="floor"></div><div class="shadow"></div>
+<div class="float"><div class="slab"><div class="layers" id="layers"></div><div class="face f-back">D</div>
+<div class="face f-front"><div class="head"><b class="mini">DUTTA PAY</b><span class="chip">Merchant</span></div><div class="fakeqr" id="fakeqr"></div><div class="amt">₹ 499.00</div><div class="small muted">Scan to pay · Your store</div><div class="payclock small">Expires in <b id="demoTimer">04:59</b></div></div></div>
+<div id="coins"></div></div></div></div></div>
+<div class="strip"><span><i></i>Paid straight to your UPI ID</span><span><i></i>5-minute QR timer</span><span><i></i>Works with any UPI app</span><span><i></i>Plans and QR credits</span></div>
+<div class="section"><h2>How a sale works</h2><div class="steps">
+<div class="card tilt"><span class="stepno">1</span><h3>Type the amount</h3><p class="muted">The UPI QR is built for exactly that amount, in rupees and paise.</p></div>
+<div class="card tilt"><span class="stepno">2</span><h3>Show your QR</h3><p class="muted">Your own logo or your UPI app logo sits in the centre, with a 5-minute timer beside it.</p></div>
+<div class="card tilt"><span class="stepno">3</span><h3>Mark the result</h3><p class="muted">Tap Received or Rejected. Every session goes into your history and your dashboard totals.</p></div>
+</div></div>
+<div class="section"><div class="abouthead"><span class="bang" aria-hidden="true">!</span><h2>About DUTTA PAY</h2></div>
+<div class="aboutgrid"><div class="aboutcopy">
+<p>DUTTA PAY is a payment QR platform for shops and small businesses that take UPI all day. It gives your counter the same clear flow people expect from a payment gateway: enter the amount, show the QR, confirm the payment, and keep a record.</p>
+<p>It is built around one rule: your money goes where you point it. Every QR carries your own UPI ID, so customers pay you directly and DUTTA PAY never holds your payments.</p></div>
+<div class="trust">
+<div class="card tilt"><span class="tic"><svg class="ic"><use href="#i-shield"/></svg></span><h3>Paid straight to you</h3><p class="muted">Money moves from the customer's UPI app to your account. Nothing waits in between.</p></div>
+<div class="card tilt"><span class="tic"><svg class="ic"><use href="#i-clock"/></svg></span><h3>A fresh QR every sale</h3><p class="muted">Each QR has a 5-minute timer, so every sale starts with the right amount on a new QR.</p></div>
+<div class="card tilt"><span class="tic"><svg class="ic"><use href="#i-key"/></svg></span><h3>Protected sign-in</h3><p class="muted">Accounts use Google's Firebase Authentication, so DUTTA PAY never stores your password itself.</p></div>
+<div class="card tilt"><span class="tic"><svg class="ic"><use href="#i-doc"/></svg></span><h3>Every sale on record</h3><p class="muted">Received and rejected QR codes go into your history, with totals on your dashboard.</p></div>
+</div></div></div>
+<div class="section faq"><h2>Good to know</h2>
+<details><summary>Does DUTTA PAY hold my money?</summary><p>No. The QR uses your own UPI ID, so the customer's payment goes to your account directly. You mark each sale as Received or Rejected after you see it in your UPI app.</p></details>
+<details><summary>Which apps can my customers pay with?</summary><p>Any UPI app that can scan a QR code.</p></details>
+<details><summary>What if my plan's QR limit ends before the plan does?</summary><p>Buy a QR credit pack from the Plans tab. Your plan's QR codes are used first, and credits are used only after they finish.</p></details>
+<details><summary>Can I buy QR credits without a plan?</summary><p>No. Credits can only be added while you have an active main plan.</p></details>
+<details><summary>How long do QR credits last?</summary><p>Each pack shows its validity, usually 90 days from purchase. Credits you have not used by then expire together.</p></details>
+</div>
+<div class="band"><div><h2>Pick a plan, start generating</h2><p>Plans decide how many QR codes you get and for how many days. Create your account, choose one, and the generator unlocks once it is approved.</p></div><button id="ctaJoin" class="ghost">Create merchant account</button></div>
+</section>
+
+<section id="auth" class="hidden"><div class="card authcard"><div class="row between"><h2 id="authTitle" style="margin:0">Create account</h2><button class="ghost sm" id="backHome">Back</button></div>
+<div id="registerFields">
+<div class="field"><label>Full name</label><div class="inp"><svg class="ic"><use href="#i-user"/></svg><input id="fullName" autocomplete="name" placeholder="Your full name"></div></div>
+<div class="field"><label>Store name</label><div class="inp"><svg class="ic"><use href="#i-store"/></svg><input id="storeName" placeholder="Your store name"></div></div>
+<div class="field"><label>Gmail</label><div class="inp"><svg class="ic"><use href="#i-mail"/></svg><input id="email" type="email" autocomplete="email" placeholder="you@gmail.com"></div></div>
+<div class="field"><label>Phone number</label><div class="inp"><svg class="ic"><use href="#i-phone"/></svg><input id="phone" type="tel" placeholder="10-digit mobile number"></div></div>
+<div class="field"><label>Password</label><div class="inp"><svg class="ic"><use href="#i-key"/></svg><input id="password" type="password" autocomplete="new-password" placeholder="At least 6 characters"><button type="button" class="eye" data-eye="password" aria-label="Show or hide password"><svg class="ic"><use href="#i-eye"/></svg></button></div></div>
+<div class="checkrow"><input id="terms" type="checkbox"><span>I accept the <a href="#" id="termsLink">Terms</a> and <a href="#" id="privacyLink">Privacy Policy</a>.</span></div>
+<button id="registerBtn" style="width:100%;margin-top:14px">Create account</button>
+<p class="muted">Already registered? <a href="#" id="switchLogin">Login</a></p></div>
+<div id="loginFields" class="hidden">
+<div class="field"><label>Gmail</label><div class="inp"><svg class="ic"><use href="#i-mail"/></svg><input id="loginEmail" type="email" placeholder="you@gmail.com"></div></div>
+<div class="field"><label>Password</label><div class="inp"><svg class="ic"><use href="#i-key"/></svg><input id="loginPassword" type="password" placeholder="Your password"><button type="button" class="eye" data-eye="loginPassword" aria-label="Show or hide password"><svg class="ic"><use href="#i-eye"/></svg></button></div></div>
+<button id="loginBtn" style="width:100%">Login</button>
+<p><a href="#" id="forgot">Forgot password?</a> · <a href="#" id="switchRegister">Create account</a></p></div>
+<div id="authMsg" class="notice hidden"></div></div></section>
+
+<section id="app" class="hidden">
+<div class="row between"><div class="apphead"><span class="circle" id="hdrAvatar"></span><div><div class="muted small">MERCHANT WORKSPACE</div><h2 id="welcome" style="margin:0;font-size:22px">Welcome</h2><div class="muted small" id="subStatus">Checking subscription…</div></div></div><button class="ghost sm" id="logout"><svg class="ic"><use href="#i-logout"/></svg>Logout</button></div>
+<div class="tabs" id="tabs"><button class="active" data-tab="dash"><svg class="ic"><use href="#i-grid"/></svg><span class="lb">Dashboard</span></button><button data-tab="plans"><svg class="ic"><use href="#i-layers"/></svg><span class="lb">Plans</span></button><button data-tab="generate"><svg class="ic"><use href="#i-qr"/></svg><span class="lb">Generate</span></button><button data-tab="history"><svg class="ic"><use href="#i-clock"/></svg><span class="lb">History</span></button><button data-tab="profile"><svg class="ic"><use href="#i-user"/></svg><span class="lb">Profile</span></button></div>
+
+<div id="tab-dash"><div class="grid"><div class="card tilt" style="margin:0"><div class="muted small">Subscription</div><div class="stat" id="dashPlan">—</div><div class="muted small" id="dashExpiry">No active plan</div></div><div class="card tilt" style="margin:0"><div class="muted small">QR sessions</div><div class="stat" id="dashCount">0</div></div><div class="card tilt" style="margin:0"><div class="muted small">QR remaining</div><div class="stat" id="dashQrLeft">—</div><div class="muted small" id="dashQrNote"></div></div><div class="card tilt" style="margin:0"><div class="muted small">Credit QR left</div><div class="stat" id="dashCredit">0</div><div class="muted small" id="dashCreditNote">No active credits</div></div><div class="card tilt" style="margin:0"><div class="muted small">Marked received</div><div class="stat" id="dashRecv">0</div></div><div class="card tilt" style="margin:0"><div class="muted small">Received amount</div><div class="stat" id="dashAmt">₹0</div></div></div>
+<div class="card hidden" id="creditBox"><h3 style="margin-top:0">Your QR credits</h3><div id="creditRows"></div><p class="muted small" style="margin:10px 0 0">Plan QR codes are used first. Credits are used after your plan's QR limit ends.</p></div>
+<div class="card promo"><h3 style="margin-top:0">Welcome to DUTTA PAY</h3><p class="muted">Choose a subscription plan to unlock your merchant QR generator.</p><button data-goto="plans"><svg class="ic"><use href="#i-layers"/></svg>View plans</button></div></div>
+
+<div id="tab-plans" class="hidden"><h2 style="margin:6px 0 12px">Choose your plan</h2><div id="plansList" class="plans"></div>
+<div id="creditsWrap" class="hidden" style="margin-top:36px"><h2 style="margin:6px 0 4px">QR credits</h2><p class="muted" style="margin:0 0 12px">Extra QR codes for when your plan's QR limit runs out. They are used only after your plan's QR codes finish, and expire after the validity shown.</p><div id="creditGate" class="notice hidden">Buy a main plan first. QR credits can only be added while you have an active plan.</div><div id="creditsList" class="plans"></div></div>
+</div>
+<div id="purchasePage" class="hidden">
+<div class="row between"><button class="ghost sm" id="cancelPurchase"><svg class="ic"><use href="#i-x"/></svg>Cancel purchase</button></div>
+<div class="card" style="text-align:center"><span class="circle lg" id="purchaseLogo" style="width:88px;height:88px"></span><h2 id="purchaseTitle" style="margin:10px 0 4px"></h2><div class="muted" id="purchaseDesc" style="white-space:pre-line"></div></div>
+<div id="couponBox" class="card hidden"><div class="field" style="margin-top:0"><label>Coupon code</label><div class="inp"><svg class="ic"><use href="#i-ticket"/></svg><input id="couponInput" placeholder="Enter coupon code" autocapitalize="characters"></div></div><div class="row"><button id="applyCoupon">Apply coupon</button><button class="ghost" id="skipCoupon">Skip, pay full amount</button></div></div>
+<div id="couponMsg" class="notice hidden"></div>
+<div id="payArea" class="card hidden" style="text-align:center"><h2 id="finalPrice" style="margin:4px 0"></h2><div class="payclock">Time left to pay <b id="payTimer">05:00</b></div><p class="muted">Scan this QR with any UPI app and pay. Then enter your UTR below. <span id="payNote">Your plan starts after admin approval.</span></p><div class="qrbox"><canvas id="planPayCanvas"></canvas></div><div class="field" style="text-align:left"><label>UTR / Transaction ID</label><input id="utrInput" maxlength="40" placeholder="12-digit UTR number"></div><button id="submitRequest" style="width:100%">Submit subscription request</button></div>
+</div>
+<div id="tab-generate" class="hidden"><div class="card"><h2 style="margin-top:0">Generate payment QR</h2><p class="muted" id="generatorLock">Checking active subscription…</p>
+<div class="row" style="margin-bottom:6px"><span class="circle xs" id="genLogo"></span><span class="muted small" id="genLogoNote"></span></div>
+<div class="field"><label>Amount (INR)</label><input id="amount" type="number" inputmode="decimal" min="1" step="0.01" placeholder="Enter amount"></div><button id="makeQr" style="width:100%"><svg class="ic"><use href="#i-qr"/></svg>Generate QR</button>
+<div id="activeQr" class="hidden" style="margin-top:18px;text-align:center"><div class="qrbox"><b id="qrStore"></b><canvas id="qrCanvas"></canvas><h2 id="qrAmount" style="margin:4px 0"></h2><small class="muted" id="qrUpi"></small></div><p>Expires in <b id="timer">05:00</b></p><div class="row" style="justify-content:center"><button id="received"><svg class="ic"><use href="#i-check"/></svg>Received</button><button class="outline" id="rejected"><svg class="ic"><use href="#i-x"/></svg>Rejected</button><button class="ghost" id="dlQr"><svg class="ic"><use href="#i-download"/></svg>Save</button></div><div id="qrMsg" class="notice hidden"></div></div></div></div>
+
+<div id="tab-history" class="hidden"><h2 style="margin:6px 0 12px">QR History</h2><div id="historyList"></div></div>
+
+<div id="tab-profile" class="hidden"><div class="card"><h2 style="margin-top:0">Merchant profile</h2>
+<div class="row" style="gap:18px"><div class="avwrap"><span class="circle lg" id="profAvatar"></span><button class="edit" id="avatarBtn" type="button" aria-label="Change profile photo"><svg class="ic" style="width:16px;height:16px"><use href="#i-camera"/></svg></button><input id="avatarFile" type="file" accept="image/*"></div><div><b>Profile photo</b><div class="muted small">Any image size works. It is resized automatically.</div><button class="outline sm" id="avatarRemove" type="button" style="margin-top:6px">Remove photo</button></div></div>
+<div class="field"><label>Full name</label><div class="inp"><svg class="ic"><use href="#i-user"/></svg><input id="profileName"></div></div>
+<div class="field"><label>Store name</label><div class="inp"><svg class="ic"><use href="#i-store"/></svg><input id="profileStore"></div></div>
+<div class="field"><label>Phone</label><div class="inp"><svg class="ic"><use href="#i-phone"/></svg><input id="profilePhone" type="tel"></div></div>
+<div class="field"><label>Merchant UPI ID</label><div class="inp"><svg class="ic"><use href="#i-wallet"/></svg><input id="profileUpi" placeholder="yourname@upi"></div></div>
+<div class="field"><label>UPI app you use</label><div class="row" style="flex-wrap:nowrap"><span class="circle xs" id="appPrev"></span><select id="profileApp"></select></div><div class="muted small">Select the UPI app you use for receiving payments.</div></div>
+<div class="field"><label>Custom QR centre logo (optional)</label><div class="logoedit"><span class="circle lg" id="qrLogoPrev"></span><div class="row"><button class="ghost sm" id="qrLogoBtn" type="button"><svg class="ic"><use href="#i-upload"/></svg>Upload logo</button><button class="outline sm" id="qrLogoRemove" type="button">Remove</button></div><input id="qrLogoFile" type="file" accept="image/*"></div><div class="muted small">If you do not set one, the DUTTA PAY logo is shown in the centre of your QR.</div></div>
+<button id="saveProfile" style="width:100%">Save profile</button><div id="profileMsg" class="notice hidden"></div></div></div>
+</section>
+</main>
+<footer class="footer">© 2026 DUTTA PAY · Merchant payment QR management<div style="margin-top:6px"><a href="#" id="ftTerms">Terms of Service</a> · <a href="#" id="ftPrivacy">Privacy Policy</a></div></footer>
+<a id="whatsappSupport" target="_blank" rel="noopener" href="#" aria-label="WhatsApp support"><svg class="ic wa"><use href="#i-whatsapp"/></svg></a>
+<div id="legalPage" class="legal hidden"><div class="legalbar"><button class="ghost sm" id="legalClose" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button><b id="legalTitle"></b></div><div class="legaltext" id="legalText"></div></div>
+<div id="modal" class="modal hidden"><div class="mbox"><div id="mIcon" class="micon"></div><h3 id="mTitle" style="margin:8px 0 4px"></h3><p id="mText" class="muted" style="margin:0 0 16px"></p><div id="mBtns" class="mbtns"></div></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {initializeFirestore,doc,setDoc,getDoc,collection,addDoc,getDocs,query,where,serverTimestamp,Timestamp,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyDYJOEMtBbP8SPB6iqPCE0nZjvNKtjyaKg",
+  authDomain: "tsnpay-7a713.firebaseapp.com",
+  projectId: "tsnpay-7a713",
+  storageBucket: "tsnpay-7a713.firebasestorage.app",
+  messagingSenderId: "95232728324",
+  appId: "1:95232728324:web:4d20da6a09911c2f740451"
+};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=initializeFirestore(app,{experimentalAutoDetectLongPolling:true});
+const $=id=>document.getElementById(id);
+const ic=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`;
+let currentUser=null,currentProfile=null,selectedPlan=null,discount=0,couponDoc=null,activeQrId=null,timerHandle=null,remaining=300,couponsOn=false,siteLogo="",payTimer=null,payLeft=300,appsMap={},pend={avatar:undefined,qrLogo:undefined};
+
+/* ---------- helpers ---------- */
+function msg(id,t,err=false){const e=$(id);e.textContent=t;e.classList.remove("hidden","error","success");e.classList.add(err?"error":"success")}
+function modal(title,text,buttons,kind){$("mTitle").textContent=title;$("mText").textContent=text;$("mIcon").className="micon "+(kind||"");$("mIcon").innerHTML=kind==="load"?'<span class="spin"></span>':ic(kind==="bad"?"x":kind==="warn"?"clock":"check");$("mBtns").innerHTML="";(buttons||[{label:"OK"}]).forEach(b=>{const el=document.createElement("button");el.className=b.cls||"";el.textContent=b.label;el.onclick=()=>{$("modal").classList.add("hidden");if(b.fn)b.fn()};$("mBtns").append(el)});$("modal").classList.remove("hidden")}
+const info=(t,x,kind)=>modal(t,x,null,kind);
+function show(section){["landing","auth","app"].forEach(x=>$(x).classList.toggle("hidden",x!==section));$("navAuth").classList.toggle("hidden",section==="app")}
+function fileToData(file,size=256){return new Promise((res,rej)=>{if(!file||!file.type.startsWith("image/"))return rej(Error("Please select an image file."));const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{const s=Math.min(img.width,img.height),c=document.createElement("canvas");c.width=c.height=size;c.getContext("2d").drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,size,size);URL.revokeObjectURL(url);res(c.toDataURL("image/webp",.9))};img.onerror=()=>{URL.revokeObjectURL(url);rej(Error("This image could not be read. Try a JPG or PNG."))};img.src=url})}
+function setCircle(el,src,fallbackText,fallbackIcon){el.innerHTML="";if(src){const i=document.createElement("img");i.src=src;i.alt="";i.style.cssText="width:100%;height:100%;object-fit:cover";el.append(i)}else if(fallbackText){el.textContent=fallbackText}else{el.innerHTML=ic(fallbackIcon||"user")}}
+function initials(n){return (n||"M").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase()}
+function loadImg(src){return new Promise(r=>{if(!src)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
+async function drawQr(canvas,text,logoSrc){
+  if(typeof qrcode!=="function")throw Error("QR library failed to load. Check your internet connection.");
+  const qr=qrcode(0,"H");qr.addData(text);qr.make();const n=qr.getModuleCount(),q=4,S=520,cell=S/(n+q*2);
+  canvas.width=canvas.height=S;const x=canvas.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,S,S);x.fillStyle="#111";
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(qr.isDark(r,c))x.fillRect(Math.floor((c+q)*cell),Math.floor((r+q)*cell),Math.ceil(cell),Math.ceil(cell));
+  const d=S*.2,cx=S/2,cy=S/2;
+  x.beginPath();x.arc(cx,cy,d/2+7,0,Math.PI*2);x.fillStyle="#fff";x.fill();
+  const img=await loadImg(logoSrc);
+  if(img){x.save();x.beginPath();x.arc(cx,cy,d/2,0,Math.PI*2);x.clip();const s=Math.min(img.width,img.height);x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,cx-d/2,cy-d/2,d,d);x.restore()}
+  else{x.beginPath();x.arc(cx,cy,d/2,0,Math.PI*2);const gg=x.createLinearGradient(cx-d/2,cy-d/2,cx+d/2,cy+d/2);gg.addColorStop(0,"#3a22f5");gg.addColorStop(.5,"#ff1f8e");gg.addColorStop(1,"#ffb400");x.fillStyle=gg;x.fill();x.fillStyle="#fff";x.font=`900 ${Math.round(d*.34)}px Arial,sans-serif`;x.textAlign="center";x.textBaseline="middle";x.fillText("DP",cx,cy+1)}
+  x.beginPath();x.arc(cx,cy,d/2+3,0,Math.PI*2);x.strokeStyle="#e5e5e5";x.lineWidth=2;x.stroke();
+}
+function qrLogoSource(){return currentProfile.qrLogoBase64||currentProfile.logoBase64||siteLogo||null}
+
+/* ---------- brand (header logo + favicon, set from admin) ---------- */
+const DEF_FAV="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233a22f5%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23ff1f8e%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffb400%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22url%28%23g%29%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ED%3C/text%3E%3C/svg%3E";
+function applyBrand(b){b=b||{};const img=$("brandImg"),tx=$("brandText");if(b.headerLogo){img.src=b.headerLogo;img.classList.remove("hidden");tx.classList.add("hidden")}else{img.removeAttribute("src");img.classList.add("hidden");tx.classList.remove("hidden")}$("favicon").href=b.favicon||DEF_FAV}
+try{applyBrand(JSON.parse(localStorage.getItem("dp_brand")||"{}"))}catch(_){applyBrand({})}
+
+/* ---------- friendly auth errors ---------- */
+function authInfo(e){const c=(e&&e.code)||"";const M={
+ "auth/user-not-found":["Gmail is not registered","There is no account with this Gmail. Check the address or create a new account.","bad","notfound"],
+ "auth/wrong-password":["Incorrect password","The password does not match this Gmail. Try again or reset your password.","bad","wrongpass"],
+ "auth/invalid-credential":["Gmail or password is incorrect","Check your Gmail and password and try again. If you are new here, create an account first.","bad","either"],
+ "auth/invalid-login-credentials":["Gmail or password is incorrect","Check your Gmail and password and try again. If you are new here, create an account first.","bad","either"],
+ "auth/invalid-email":["Invalid Gmail","Enter a valid Gmail address, like name@gmail.com.","warn",""],
+ "auth/missing-password":["Enter your password","Type your password to continue.","warn",""],
+ "auth/user-disabled":["Account disabled","This account has been disabled. Contact support.","bad",""],
+ "auth/too-many-requests":["Too many attempts","Wait a few minutes before trying again, or reset your password.","warn",""],
+ "auth/network-request-failed":["No internet","Check your connection and try again.","warn",""],
+ "auth/email-already-in-use":["Gmail already registered","An account with this Gmail exists. Login instead.","warn","exists"],
+ "auth/weak-password":["Password too short","Use at least 6 characters for your password.","warn",""]};
+ return M[c]||["Something went wrong","We could not complete this. Please try again.","bad",""]}
+function authPopup(e){const [t,x,k,tag]=authInfo(e);const btns=[];
+ if(tag==="notfound")btns.push({label:"Create account",fn:()=>authMode(false)});
+ if(tag==="wrongpass")btns.push({label:"Reset password",fn:()=>$("forgot").click()});
+ if(tag==="exists")btns.push({label:"Go to login",fn:()=>authMode(true)});
+ btns.push({label:"Try again",cls:btns.length?"ghost":""});modal(t,x,btns,k)}
+
+/* ---------- landing / auth ---------- */
+async function loadWhatsAppSupport(){try{const snap=await getDoc(doc(db,"websiteSettings","main"));const sd=snap.exists()?snap.data():{};siteLogo=sd.defaultQrLogo||"";const brand={headerLogo:sd.headerLogo||"",favicon:sd.favicon||""};try{localStorage.setItem("dp_brand",JSON.stringify(brand))}catch(_){}applyBrand(brand);const number=(snap.exists()?snap.data().supportWhatsapp:"")||"";const digits=String(number).replace(/\D/g,"");const link=$("whatsappSupport");if(digits.length>=10){link.href="https://wa.me/"+digits+"?text="+encodeURIComponent("Hello DUTTA PAY Support, I need assistance.");link.classList.add("visible")}else link.classList.remove("visible")}catch(e){console.warn("Support settings unavailable",e)}}
+loadWhatsAppSupport();
+function authMode(login){$("authTitle").textContent=login?"Login":"Create account";$("registerFields").classList.toggle("hidden",login);$("loginFields").classList.toggle("hidden",!login);$("authMsg").classList.add("hidden");show("auth")}
+["navLogin","heroLogin"].forEach(id=>$(id).onclick=()=>authMode(true));["navJoin","heroJoin","ctaJoin"].forEach(id=>$(id).onclick=()=>authMode(false));
+$("backHome").onclick=()=>show("landing");$("switchLogin").onclick=e=>{e.preventDefault();authMode(true)};$("switchRegister").onclick=e=>{e.preventDefault();authMode(false)};
+async function openLegal(kind){$("legalTitle").textContent=kind==="terms"?"Terms of Service":"Privacy Policy";$("legalText").textContent="Loading…";$("legalPage").classList.remove("hidden");document.body.style.overflow="hidden";try{const s=await getDoc(doc(db,"websiteSettings","main"));const t=s.exists()?(kind==="terms"?s.data().termsText:s.data().privacyText):"";$("legalText").textContent=(t&&t.trim())?t:(kind==="terms"?"The Terms of Service have not been published yet.":"The Privacy Policy has not been published yet.")}catch(e){$("legalText").textContent="Unable to load this page. Please try again."}}
+$("legalClose").onclick=()=>{$("legalPage").classList.add("hidden");document.body.style.overflow=""};
+[["termsLink","terms"],["ftTerms","terms"],["privacyLink","privacy"],["ftPrivacy","privacy"]].forEach(([id,k])=>$(id).onclick=e=>{e.preventDefault();openLegal(k)});
+document.querySelectorAll("[data-eye]").forEach(b=>b.onclick=()=>{const i=$(b.dataset.eye),hide=i.type==="password";i.type=hide?"text":"password";b.innerHTML=ic(hide?"eyeoff":"eye")});
+$("registerBtn").onclick=async()=>{try{if(!$("terms").checked)throw Error("Please accept the Terms and Privacy Policy.");if(!$("fullName").value.trim()||!$("storeName").value.trim())throw Error("Enter your name and store name.");let cred=await createUserWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);await setDoc(doc(db,"users",cred.user.uid),{uid:cred.user.uid,fullName:$("fullName").value.trim(),storeName:$("storeName").value.trim(),email:$("email").value.trim().toLowerCase(),phone:$("phone").value.trim(),status:"active",subscriptionStatus:"inactive",createdAt:serverTimestamp(),policyAccepted:true});msg("authMsg","Account created successfully.")}catch(e){if(e&&e.code)authPopup(e);else msg("authMsg",e.message,true)}};
+$("loginBtn").onclick=async()=>{const em=$("loginEmail").value.trim(),pw=$("loginPassword").value;$("authMsg").classList.add("hidden");
+ if(!em)return modal("Enter your Gmail","Type the Gmail you registered with.",null,"warn");
+ if(!pw)return modal("Enter your password","Type your password to continue.",null,"warn");
+ const bt=$("loginBtn");bt.disabled=true;try{await signInWithEmailAndPassword(auth,em,pw)}catch(e){authPopup(e)}finally{bt.disabled=false}};
+$("loginPassword").addEventListener("keydown",e=>{if(e.key==="Enter")$("loginBtn").click()});
+$("forgot").onclick=async e=>{e.preventDefault();let email=$("loginEmail").value.trim();if(!email)return msg("authMsg","Enter your registered Gmail first.",true);try{await sendPasswordResetEmail(auth,email);msg("authMsg","If the account is eligible, a password reset email has been sent. Check your inbox.")}catch(e){authPopup(e)}};
+$("logout").onclick=()=>signOut(auth);
+/* ---------- realtime (instant updates) ---------- */
+let liveSub,liveQr=null,liveCr=null,unsubs=[],snd={received:null,rejected:null};
+const dbc=fn=>{let t;return()=>{clearTimeout(t);t=setTimeout(()=>{Promise.resolve().then(fn).catch(e=>console.warn(e))},200)}};
+const slim=s=>s.docs.map(x=>({id:x.id,data:()=>x.data({serverTimestamps:"estimate"})}));
+function live(ref,cb,skipFirst){let first=true;unsubs.push(onSnapshot(ref,s=>{const f=first;first=false;if(skipFirst&&f)return;cb(s,f)},e=>console.warn("live",e)))}
+function stopLive(){unsubs.forEach(u=>{try{u()}catch{}});unsubs=[];liveSub=undefined;liveQr=null;liveCr=null}
+async function qrSnap(){if(liveQr)return{docs:[...liveQr],size:liveQr.length,forEach:f=>liveQr.forEach(f)};return await getDocs(query(collection(db,"qrSessions"),where("uid","==",currentUser.uid)))}
+function mkSnd(c){if(!c||c.enabled===false||!c.data)return null;try{const a=new Audio(c.data);a.preload="auto";return{a,dur:Number(c.duration)||0}}catch{return null}}
+function playSnd(k){const x=snd[k];if(!x)return null;try{x.a.pause();x.a.currentTime=0;const p=x.a.play();if(p&&p.catch)p.catch(()=>{});const d=(isFinite(x.a.duration)&&x.a.duration>0)?x.a.duration:x.dur;return Math.max(1000,Math.min(8000,Math.round((d||3)*1000)))}catch{return null}}
+function notifyRequest(d){const credit=d.kind==="credit",name=d.planName||(credit?"QR credit":"plan");
+ const closeBuy=()=>{if(!$("purchasePage").classList.contains("hidden"))closePurchase()};
+ if(d.status==="approved"){tone([[880,.12],[1175,.12],[1568,.25]]);modal(credit?"QR credits added":"Plan activated",credit?name+" is added to your account.":name+" is now active. You can generate QR codes.",[{label:"Go to dashboard",fn:()=>{closeBuy();document.querySelector('[data-tab="dash"]').click()}}],"good")}
+ else{tone([[330,.2],[220,.35]]);modal("Request rejected","Your request for "+name+" was rejected."+(d.reason&&d.reason!=="Rejected"?" Reason: "+d.reason:""),[{label:"OK",fn:closeBuy}],"bad")}}
+function startLive(){stopLive();const uid=currentUser.uid,rDash=dbc(refreshDashboard),rHist=dbc(loadHistory),rPlans=dbc(loadPlans),rPacks=dbc(loadCreditPacks);
+ live(doc(db,"userSubscriptions",uid),s=>{liveSub=s.exists()?s.data():null;rDash();rPacks()});
+ live(query(collection(db,"userCredits"),where("uid","==",uid)),s=>{liveCr=slim(s);rDash()});
+ live(query(collection(db,"qrSessions"),where("uid","==",uid)),s=>{liveQr=slim(s);rDash();rHist()});
+ live(query(collection(db,"subscriptionRequests"),where("uid","==",uid)),(s,f)=>{if(f)return;s.docChanges().forEach(c=>{if(c.type!=="modified")return;const d=c.doc.data();if(d.status==="approved"||d.status==="rejected")notifyRequest(d)})});
+ live(query(collection(db,"subscriptionPlans"),where("active","==",true)),rPlans,true);
+ live(query(collection(db,"creditPacks"),where("active","==",true)),rPacks,true);
+ live(doc(db,"users",uid),s=>{if(s.exists()&&s.data().status==="blocked"){info("Account blocked","This account is blocked. Contact support.","bad");signOut(auth)}},true);
+ live(doc(db,"websiteSettings","sounds"),s=>{const d=s.exists()?s.data():{};snd.received=mkSnd(d.received);snd.rejected=mkSnd(d.rejected)})}
+
+onAuthStateChanged(auth,async u=>{currentUser=u;if(!u){stopLive();show("landing");return}
+ try{let s=await getDoc(doc(db,"users",u.uid));for(let i=0;i<8&&!s.exists();i++){await new Promise(r=>setTimeout(r,600));s=await getDoc(doc(db,"users",u.uid))}
+ if(!s.exists())throw Error("User profile not found.");currentProfile=s.data();
+ if(currentProfile.status==="blocked"){await signOut(auth);throw Error("This account is blocked. Contact support.")}
+ fillProfileForm();show("app");
+ startLive();await Promise.allSettled([loadApps(),refreshDashboard(),loadPlans(),loadCreditPacks(),loadHistory(),refreshGenInfo()]);
+ }catch(e){show("auth");msg("authMsg",e.message,true)}});
+
+/* ---------- profile ---------- */
+function fillProfileForm(){const p=currentProfile;$("welcome").textContent="Hello, "+(p.fullName||"Merchant");$("profileName").value=p.fullName||"";$("profileStore").value=p.storeName||"";$("profilePhone").value=p.phone||"";$("profileUpi").value=p.upiId||"";pend={avatar:undefined,qrLogo:undefined};renderAvatars();renderQrLogoPrev()}
+function renderAvatars(){const src=pend.avatar!==undefined?pend.avatar:currentProfile.avatarBase64;const name=$("profileName").value||currentProfile.fullName;setCircle($("hdrAvatar"),currentProfile.avatarBase64,initials(currentProfile.fullName));setCircle($("profAvatar"),src,initials(name))}
+function renderQrLogoPrev(){const own=pend.qrLogo!==undefined?pend.qrLogo:(currentProfile.qrLogoBase64||currentProfile.logoBase64||"");setCircle($("qrLogoPrev"),own||null,own?null:"DP")}
+function renderAppPrev(){const a=appsMap[$("profileApp").value];setCircle($("appPrev"),a?.logo||null,null,"wallet")}
+$("profileApp").onchange=renderAppPrev;
+$("avatarBtn").onclick=()=>$("avatarFile").click();$("qrLogoBtn").onclick=()=>$("qrLogoFile").click();
+$("avatarFile").onchange=async e=>{try{pend.avatar=await fileToData(e.target.files[0],256);renderAvatars()}catch(err){msg("profileMsg",err.message,true)}e.target.value=""};
+$("qrLogoFile").onchange=async e=>{try{pend.qrLogo=await fileToData(e.target.files[0],256);renderQrLogoPrev()}catch(err){msg("profileMsg",err.message,true)}e.target.value=""};
+$("avatarRemove").onclick=()=>{pend.avatar="";renderAvatars()};$("qrLogoRemove").onclick=()=>{pend.qrLogo="";renderQrLogoPrev()};
+$("saveProfile").onclick=async()=>{try{let data={fullName:$("profileName").value.trim(),storeName:$("profileStore").value.trim(),phone:$("profilePhone").value.trim(),upiId:$("profileUpi").value.trim(),preferredApp:$("profileApp").value};
+ if(!data.fullName||!data.storeName)throw Error("Name and store name are required.");
+ if(pend.avatar!==undefined)data.avatarBase64=pend.avatar;
+ if(pend.qrLogo!==undefined){data.qrLogoBase64=pend.qrLogo;if(pend.qrLogo==="")data.logoBase64=""}
+ await setDoc(doc(db,"users",currentUser.uid),data,{merge:true});currentProfile={...currentProfile,...data};pend={avatar:undefined,qrLogo:undefined};$("welcome").textContent="Hello, "+data.fullName;renderAvatars();renderQrLogoPrev();await refreshGenInfo();msg("profileMsg","Profile saved.")}catch(e){msg("profileMsg",e.message,true)}};
+async function loadApps(){const s=await getDocs(query(collection(db,"upiApps"),where("active","==",true)));appsMap={};const sel=$("profileApp");sel.innerHTML='<option value="">Select your UPI app</option>';s.docs.sort((a,b)=>(a.data().createdAt?.toMillis?.()||0)-(b.data().createdAt?.toMillis?.()||0)).forEach(x=>{const d=x.data();appsMap[d.name]={logo:d.logoBase64||""};const o=document.createElement("option");o.value=d.name;o.textContent=d.name;sel.append(o)});sel.value=currentProfile.preferredApp||"";renderAppPrev()}
+
+/* ---------- dashboard ---------- */
+async function activeSubscription(){let d;if(liveSub!==undefined)d=liveSub;else{let s=await getDoc(doc(db,"userSubscriptions",currentUser.uid));if(!s.exists())return null;d=s.data()}if(!d)return null;let exp=d.expiryAt?.toDate?.();if(d.status!=="active"||!exp||exp<=new Date())return null;return d}
+async function qrUsage(sub){const q=await qrSnap();sweepStale(q.docs);const start=sub?.startAt?.toMillis?.()||0;let used=0,recv=0,amt=0;const byCredit={};q.forEach(x=>{const d=x.data();const t=d.createdAt?.toMillis?.()||Date.now();if(d.source==="credit"){byCredit[d.creditId]=(byCredit[d.creditId]||0)+1}else if(t>=start-1000)used++;if(d.status==="received"){recv++;amt+=Number(d.amount)||0}});const unl=sub?(sub.qrUnlimited===true||sub.qrLimit==null):false;const limit=unl?null:Number(sub?.qrLimit||0);return{used,limit,unl,left:unl?null:Math.max(0,limit-used),total:q.size,recv,amt,byCredit}}
+function planQrText(p){return(p.qrUnlimited===true||p.qrLimit==null)?"Unlimited dynamic QR":p.qrLimit+" dynamic QR code"+(Number(p.qrLimit)===1?"":"s")}
+async function refreshDashboard(){let sub=await activeSubscription();$("dashPlan").textContent=sub?.planName||"No active plan";$("dashExpiry").textContent=sub?"Valid until "+sub.expiryAt.toDate().toLocaleString():"Purchase a plan to unlock QR";$("subStatus").textContent=sub?"Active subscription · "+sub.planName:"No active subscription";
+ const u=await qrUsage(sub);const cr=await activeCredits(u.byCredit);renderCredits(cr,sub);$("dashCount").textContent=u.total;$("dashRecv").textContent=u.recv;$("dashAmt").textContent="₹"+u.amt.toLocaleString("en-IN",{maximumFractionDigits:2});
+ if(!sub){$("dashQrLeft").textContent="—";$("dashQrNote").textContent="No active plan";$("generatorLock").textContent="An active subscription is required to generate QR codes."}
+ else if(u.unl){$("dashQrLeft").textContent="Unlimited";$("dashQrNote").textContent=u.used+" generated in this plan";$("generatorLock").textContent="Your plan allows unlimited dynamic QR codes."}
+ else{$("dashQrLeft").textContent=u.left;$("dashQrNote").textContent=u.used+" of "+u.limit+" used";$("generatorLock").textContent=`You can generate ${u.left} more QR code${u.left===1?"":"s"} (${u.used} of ${u.limit} used).`;if(u.left<=0&&cr.length){$("generatorLock").textContent=`Your plan QR limit is finished. ${creditLeft(cr)} credit QR left will be used now.`}else if(u.left<=0){$("generatorLock").textContent="Your plan QR limit is finished. Buy QR credits to keep generating."}}}
+async function refreshGenInfo(){const own=currentProfile.qrLogoBase64||currentProfile.logoBase64;const src=own||siteLogo||null;setCircle($("genLogo"),src,src?null:"DP");$("genLogoNote").textContent=own?"Using your custom QR logo":"Using the DUTTA PAY logo"}
+
+/* ---------- plans & purchase ---------- */
+/* ---------- QR credits ---------- */
+const ordKey=d=>d.sortOrder!=null?Number(d.sortOrder):1e9+(d.createdAt?.toMillis?.()||0)/1e3;
+const byOrder=(x,y)=>ordKey(x.data())-ordKey(y.data());
+function creditText(p){const n=Number(p.qrCount)||0;return n+" QR credit"+(n===1?"":"s")+" · valid "+(Number(p.validityDays)||90)+" days from purchase"}
+function creditLeft(cr){return cr.reduce((a,c)=>a+c.left,0)}
+async function activeCredits(byCredit){try{const s=liveCr?{forEach:f=>liveCr.forEach(f)}:await getDocs(query(collection(db,"userCredits"),where("uid","==",currentUser.uid)));const now=Date.now(),out=[];
+ s.forEach(x=>{const d=x.data(),exp=d.expiryAt?.toMillis?.()||0;if(d.status==="cancelled"||exp<=now)return;const total=Number(d.qrTotal)||0,used=(byCredit||{})[x.id]||0,left=Math.max(0,total-used);if(left>0)out.push({id:x.id,name:d.name||"Credit",total,used,left,expMs:exp})});
+ out.sort((a,b)=>a.expMs-b.expMs);return out}catch(e){console.warn("credits",e);return[]}}
+function renderCredits(cr,sub){$("dashCredit").textContent=creditLeft(cr);$("dashCreditNote").textContent=cr.length?(sub?"Used after your plan QR limit ends":"Needs an active plan to use"):"No active credits";
+ $("creditBox").classList.toggle("hidden",!cr.length);$("creditRows").innerHTML="";
+ cr.forEach(c=>{const r=document.createElement("div");r.className="row between creditrow";const l=document.createElement("div"),b=document.createElement("b");b.textContent=c.name;const t=document.createElement("div");t.className="muted small";t.textContent="Valid until "+new Date(c.expMs).toLocaleDateString();l.append(b,t);const k=document.createElement("span");k.className="badge good";k.textContent=c.left+" of "+c.total+" QR left";r.append(l,k);$("creditRows").append(r)})}
+function goCredits(){document.querySelector('[data-tab="plans"]').click();setTimeout(()=>$("creditsWrap").scrollIntoView({behavior:"smooth"}),200)}
+async function loadCreditPacks(){const wrap=$("creditsWrap");let snap;
+ try{snap=await getDocs(query(collection(db,"creditPacks"),where("active","==",true)))}catch(e){wrap.classList.add("hidden");console.warn("creditPacks",e);return}
+ const docs=snap.docs.sort(byOrder);$("creditsList").innerHTML="";
+ if(!docs.length){wrap.classList.add("hidden");return}
+ wrap.classList.remove("hidden");const sub=await activeSubscription();$("creditGate").classList.toggle("hidden",!!sub);
+ docs.forEach(x=>{const p=x.data(),el=document.createElement("div");el.className="card plan credit tilt";
+  const lg=document.createElement("span");lg.className="circle";setCircle(lg,p.logoBase64||null,null,"coin");
+  const h=document.createElement("h3");h.textContent=p.name;const pr=document.createElement("div");pr.className="price";pr.textContent="₹"+p.price;
+  const ds=document.createElement("div");ds.className="desc";ds.textContent=p.description||"";
+  const ql=document.createElement("span");ql.className="badge good";ql.textContent=(Number(p.qrCount)||0)+" QR credits";
+  const vd=document.createElement("div");vd.className="muted small";vd.textContent="Valid "+(Number(p.validityDays)||90)+" days from purchase";
+  const b=document.createElement("button");b.innerHTML=ic("coin")+"Buy credits";b.disabled=!sub;
+  b.onclick=async()=>{if(!(await activeSubscription()))return info("Main plan needed","Buy or renew a main plan first. QR credits can only be added while you have an active plan.","warn");selectPlan({id:x.id,...p,kind:"credit"})};
+  el.append(lg,h,pr,ds,ql,vd,b);$("creditsList").append(el)})}
+
+async function loadPlans(){
+ let st=await getDoc(doc(db,"websiteSettings","main"));const enabled=st.exists()?st.data().couponsEnabled!==false:true;let n=0;
+ if(enabled){try{n=(await getDocs(query(collection(db,"coupons"),where("active","==",true)))).size}catch(e){n=0}}
+ couponsOn=enabled&&n>0;
+ let snap=await getDocs(query(collection(db,"subscriptionPlans"),where("active","==",true)));$("plansList").innerHTML="";
+ const docs=snap.docs.sort(byOrder);
+ if(!docs.length){$("plansList").innerHTML='<div class="notice">No plans are available yet.</div>';return}
+ docs.forEach(s=>{const p=s.data(),el=document.createElement("div");el.className="card plan tilt";
+  const lg=document.createElement("span");lg.className="circle";setCircle(lg,p.logoBase64||null,null,"layers");
+  const h=document.createElement("h3");h.textContent=p.name;const pr=document.createElement("div");pr.className="price";pr.textContent="₹"+p.price;
+  const ds=document.createElement("div");ds.className="desc";ds.textContent=p.description||"";const vd=document.createElement("div");vd.className="muted small";vd.textContent=(p.validityDays||0)+" days validity";
+  const ql=document.createElement("span");ql.className="badge good";ql.textContent=planQrText(p);const b=document.createElement("button");b.innerHTML=ic("check")+"Purchase plan";b.onclick=()=>selectPlan({id:s.id,...p});
+  el.append(lg,h,pr,ds,ql,vd,b);$("plansList").append(el)})}
+function fmt(t){return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")}
+function stopPay(){clearInterval(payTimer);payTimer=null}
+function startPay(){stopPay();payLeft=300;$("payTimer").textContent=fmt(payLeft);payTimer=setInterval(()=>{payLeft--;$("payTimer").textContent=fmt(Math.max(payLeft,0));if(payLeft<=0){stopPay();payExpired()}},1000)}
+function payExpired(){$("payArea").classList.add("hidden");modal("Payment failed","We did not receive your payment within 5 minutes, so this QR has expired. If you have not paid yet, generate a new QR and try again.",[{label:"Generate new QR",fn:()=>showPay().catch(e=>msg("couponMsg",e.message,true))},{label:"Cancel purchase",cls:"ghost",fn:closePurchase}],"bad")}
+function openPurchase(){$("tabs").classList.add("hidden");["dash","plans","generate","history","profile"].forEach(t=>$("tab-"+t).classList.add("hidden"));$("purchasePage").classList.remove("hidden");document.body.classList.add("purchasing");window.scrollTo({top:0})}
+function closePurchase(){stopPay();$("purchasePage").classList.add("hidden");$("tabs").classList.remove("hidden");document.body.classList.remove("purchasing");document.querySelector('[data-tab="plans"]').click()}
+$("cancelPurchase").onclick=closePurchase;
+function selectPlan(p){selectedPlan=p;$("payNote").textContent=p.kind==="credit"?"Your QR credits are added after admin approval.":"Your plan starts after admin approval.";discount=0;couponDoc=null;stopPay();$("purchaseTitle").textContent=p.name+" · ₹"+p.price;$("purchaseDesc").textContent=(p.description?p.description+"\n":"")+(p.kind==="credit"?creditText(p):planQrText(p));setCircle($("purchaseLogo"),p.logoBase64||null,null,p.kind==="credit"?"coin":"layers");$("couponInput").value="";$("couponMsg").classList.add("hidden");$("payArea").classList.add("hidden");openPurchase();
+ if(couponsOn&&p.kind!=="credit"){$("couponBox").classList.remove("hidden")}else{$("couponBox").classList.add("hidden");showPay().catch(e=>msg("couponMsg",e.message,true))}}
+async function showPay(){const total=Math.max(1,Number(selectedPlan.price)-discount);const ps=await getDoc(doc(db,"paymentSettings","main"));if(!ps.exists()||!ps.data().upiId)throw Error("Payment UPI is not configured. Contact support.");const upi=ps.data().upiId,name=ps.data().displayName||"DUTTA PAY";
+ const uri=`upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent(name)}&am=${total.toFixed(2)}&cu=INR&tn=${encodeURIComponent(selectedPlan.kind==="credit"?"DUTTA PAY credit":"DUTTA PAY plan")}`;
+ await drawQr($("planPayCanvas"),uri,siteLogo||null);$("finalPrice").textContent="Pay ₹"+total.toFixed(2);$("payArea").dataset.total=String(total);$("payArea").classList.remove("hidden");$("utrInput").value="";startPay()}
+$("applyCoupon").onclick=async()=>{try{if(!selectedPlan)throw Error("Select a plan first.");const code=$("couponInput").value.trim().toUpperCase();if(!code)throw Error("Enter a coupon code or tap Skip.");
+ const s=await getDoc(doc(db,"coupons",code));if(!s.exists())throw Error("Invalid coupon code.");const c=s.data();
+ if(!c.active)throw Error("This coupon is not active.");if(c.expiryAt?.toDate&&c.expiryAt.toDate()<new Date())throw Error("This coupon has expired.");if((c.usedCount||0)>=(c.usageLimit||0))throw Error("This coupon has reached its usage limit.");
+ discount=Math.max(0,Math.min(Number(c.discountAmount)||0,Number(selectedPlan.price)-1));couponDoc={id:code,data:c};await showPay();msg("couponMsg",`Coupon ${code} applied. You save ₹${discount}.`)}catch(e){stopPay();couponDoc=null;discount=0;$("payArea").classList.add("hidden");msg("couponMsg",e.message,true)}};
+$("skipCoupon").onclick=async()=>{try{if(!selectedPlan)throw Error("Select a plan first.");discount=0;couponDoc=null;await showPay();msg("couponMsg","Continuing without a coupon.")}catch(e){msg("couponMsg",e.message,true)}};
+$("submitRequest").onclick=async()=>{try{let utr=$("utrInput").value.trim();if(!utr)throw Error("Enter the UTR / transaction ID.");if(selectedPlan.kind==="credit"&&!(await activeSubscription()))throw Error("An active main plan is required to buy QR credits.");let total=Number($("payArea").dataset.total);
+ await addDoc(collection(db,"subscriptionRequests"),{uid:currentUser.uid,fullName:currentProfile.fullName,storeName:currentProfile.storeName,email:currentProfile.email,planId:selectedPlan.id,planName:selectedPlan.name,planPrice:selectedPlan.price,planValidityDays:selectedPlan.validityDays,kind:selectedPlan.kind==="credit"?"credit":"plan",qrCount:selectedPlan.kind==="credit"?(Number(selectedPlan.qrCount)||0):null,discountAmount:discount,payableAmount:total,couponCode:couponDoc?.id||null,utr,status:"pending",createdAt:serverTimestamp()});
+ stopPay();modal("Verification in progress","Your request is under verification. Please wait 0–1 minute.",[{label:"Back to dashboard",fn:()=>{closePurchase();document.querySelector('[data-tab="dash"]').click();refreshDashboard().catch(()=>{})}}],"load")}catch(e){info("Could not submit",e.message,"bad")}};
+
+/* ---------- generate QR ---------- */
+function tone(seq){try{const a=new (window.AudioContext||window.webkitAudioContext)();let t=a.currentTime;seq.forEach(([f,d])=>{const o=a.createOscillator(),g=a.createGain();o.type="sine";o.frequency.value=f;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d);t+=d*.9})}catch{}}
+function autoPopup(title,text,kind,ms,after){modal(title,text,[],kind);setTimeout(()=>{$("modal").classList.add("hidden");if(after)after()},ms)}
+function resetGenerator(){clearInterval(timerHandle);activeQrId=null;$("activeQr").classList.add("hidden");$("amount").value="";$("received").disabled=false;$("rejected").disabled=false;refreshDashboard().catch(()=>{});loadHistory().catch(()=>{});window.scrollTo({top:0})}
+$("makeQr").onclick=async()=>{try{let sub=await activeSubscription();if(!sub)throw Error("An active subscription is required.");const u=await qrUsage(sub);let source="plan",creditId=null;
+ if(!u.unl&&u.left<=0){const cr=await activeCredits(u.byCredit);if(!cr.length){const hasPacks=!$("creditsWrap").classList.contains("hidden");modal("QR limit finished",hasPacks?"You have used all QR codes in your plan. Buy a QR credit pack to keep generating until your plan ends.":"You have used all QR codes in your plan. Please buy a new plan to generate more.",hasPacks?[{label:"Buy QR credits",fn:goCredits},{label:"Close",cls:"ghost"}]:[{label:"View plans",fn:()=>document.querySelector('[data-tab="plans"]').click()},{label:"Close",cls:"ghost"}],"bad");return}source="credit";creditId=cr[0].id}
+ let amount=Number($("amount").value);if(!Number.isFinite(amount)||amount<=0)throw Error("Enter a valid amount.");if(!currentProfile.upiId)throw Error("Add your UPI ID in Profile first.");
+ clearInterval(timerHandle);let session=await addDoc(collection(db,"qrSessions"),{uid:currentUser.uid,storeName:currentProfile.storeName,upiId:currentProfile.upiId,amount,status:"pending",source,creditId,createdAt:serverTimestamp(),expiresAt:Timestamp.fromDate(new Date(Date.now()+300000))});activeQrId=session.id;
+ const uri=`upi://pay?pa=${encodeURIComponent(currentProfile.upiId)}&pn=${encodeURIComponent(currentProfile.storeName||"Merchant")}&am=${amount.toFixed(2)}&cu=INR&tn=${encodeURIComponent("DUTTA PAY "+session.id)}`;
+ await drawQr($("qrCanvas"),uri,qrLogoSource());$("qrStore").textContent=currentProfile.storeName||"Merchant";$("qrAmount").textContent="₹"+amount.toFixed(2);$("qrUpi").textContent=currentProfile.upiId;$("received").disabled=false;$("rejected").disabled=false;$("activeQr").classList.remove("hidden");remaining=300;$("timer").textContent="05:00";startTimer();refreshDashboard().catch(()=>{})}catch(e){info("Cannot generate QR",e.message,"bad")}};
+let endAt=0;
+function startTimer(){clearInterval(timerHandle);endAt=Date.now()+remaining*1000;timerHandle=setInterval(tickTimer,1000);tickTimer()}
+async function tickTimer(){remaining=Math.ceil((endAt-Date.now())/1000);$("timer").textContent=fmt(Math.max(remaining,0));if(remaining<=0){clearInterval(timerHandle);timerHandle=null;$("received").disabled=true;$("rejected").disabled=true;if(await finalizeQr("rejected")){const sms=playSnd("rejected");autoPopup("Time over","Payment was not received within 5 minutes, so this QR is marked as rejected.","bad",sms||2500,resetGenerator)}}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&activeQrId&&timerHandle&&!$("received").disabled)tickTimer()});
+/* QR status helpers: a pending QR whose 5 minutes are over is always REJECTED */
+const qrEnd=d=>d.expiresAt?.toMillis?.()||((d.createdAt?.toMillis?.()||Date.now())+300000);
+function qrStatus(d){const k=d.status||"pending";if(k==="pending"&&qrEnd(d)<=Date.now())return"rejected";if(k==="expired")return"rejected";return k}
+async function sweepStale(docs){const now=Date.now();for(const x of docs){const d=x.data();if((d.status||"pending")==="pending"&&x.id!==activeQrId&&qrEnd(d)+2000<=now){try{await setDoc(doc(db,"qrSessions",x.id),{status:"rejected",finalizedAt:serverTimestamp()},{merge:true})}catch(_){}}}}
+async function finalizeQr(status){if(!activeQrId)return false;try{await setDoc(doc(db,"qrSessions",activeQrId),{status,finalizedAt:serverTimestamp()},{merge:true});return true}catch(e){$("received").disabled=false;$("rejected").disabled=false;info("Update failed","Unable to update QR status: "+e.message,"bad");return false}}
+$("received").onclick=async()=>{if(!activeQrId)return;clearInterval(timerHandle);$("received").disabled=true;$("rejected").disabled=true;const amt=$("qrAmount").textContent;const sms=playSnd("received");if(sms==null)tone([[880,.18],[1175,.18],[1568,.4]]);if(await finalizeQr("received"))autoPopup("Thank you!","Payment received: "+amt,"good",sms||3000,resetGenerator)};
+$("rejected").onclick=async()=>{if(!activeQrId)return;clearInterval(timerHandle);$("received").disabled=true;$("rejected").disabled=true;const sms=playSnd("rejected");if(sms==null)tone([[330,.25],[220,.45]]);if(await finalizeQr("rejected"))autoPopup("Payment rejected","This payment was marked as rejected.","bad",sms||2000,resetGenerator)};
+$("dlQr").onclick=()=>{const a=document.createElement("a");a.href=$("qrCanvas").toDataURL("image/png");a.download="duttapay-qr.png";a.click()};
+async function loadHistory(){let s=await qrSnap();sweepStale(s.docs);$("historyList").innerHTML="";const docs=s.docs.sort((a,b)=>(b.data().createdAt?.toMillis?.()||0)-(a.data().createdAt?.toMillis?.()||0));
+ if(!docs.length){$("historyList").innerHTML='<div class="notice">No QR sessions yet.</div>';return}
+ docs.forEach(x=>{let d=x.data(),el=document.createElement("div");el.className="card histrow";const l=document.createElement("div");const a=document.createElement("b");a.textContent="₹"+d.amount;const t=document.createElement("div");t.className="muted small";t.textContent=d.createdAt?.toDate?.().toLocaleString()||"";l.append(a,t);const st=document.createElement("span"),k=qrStatus(d);st.className="badge "+(k==="received"?"good":(k==="rejected"||k==="not_settled")?"bad":"warn");st.textContent=k==="not_settled"?"NOT SETTLED":k.toUpperCase();el.append(l,st);$("historyList").append(el)})}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));["dash","plans","generate","history","profile"].forEach(t=>$("tab-"+t).classList.toggle("hidden",t!==b.dataset.tab));const pn=$("tab-"+b.dataset.tab);if(b.dataset.tab==="plans"){loadCreditPacks().catch(()=>{})}if(b.dataset.tab==="dash"||b.dataset.tab==="generate"){refreshDashboard().catch(()=>{})}pn.classList.remove("pane-in");void pn.offsetWidth;pn.classList.add("pane-in");window.scrollTo({top:0})});
+document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>document.querySelector(`[data-tab="${b.dataset.goto}"]`).click());
+/* ---------- landing visuals ---------- */
+(function(){
+ const q=$("fakeqr");let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const fin=(r,c)=>{const inF=(r0,c0)=>r>=r0&&r<r0+3&&c>=c0&&c<c0+3;return inF(0,0)||inF(0,8)||inF(8,0)};
+ for(let r=0;r<11;r++)for(let c=0;c<11;c++){const i=document.createElement("i");if(fin(r,c)||(!(r>=4&&r<=6&&c>=4&&c<=6)&&rnd()>.52))i.className="on";q.append(i)}
+ q.append(Object.assign(document.createElement("b"),{textContent:"DP"}));
+ const L=$("layers");for(let k=-8;k<=8;k+=2){const i=document.createElement("i");i.style.transform=`translateZ(${k}px)`;L.append(i)}
+ [{s:70,x:-215,y:-170,z:90,d:7},{s:46,x:140,y:70,z:130,d:5},{s:96,x:150,y:-190,z:-100,d:9},{s:38,x:-170,y:105,z:50,d:6}].forEach(c=>{
+  const p=document.createElement("div");p.className="cpos";p.style.cssText=`--s:${c.s}px;left:${c.x}px;top:${c.y}px;transform:translateZ(${c.z}px)`;
+  const o=document.createElement("div");o.className="coin";o.style.setProperty("--d",c.d+"s");
+  for(let k=-3;k<=3;k++){const i=document.createElement("i");i.style.transform=`translateZ(${k}px)`;if(k===3){i.className="t";i.textContent="₹"}else if(k===-3){i.className="bt";i.style.transform="translateZ(-3px) rotateY(180deg)";i.textContent="₹"}o.append(i)}
+  p.append(o);$("coins").append(p)});
+ const st=$("stage"),sc=$("scene");
+ st.addEventListener("pointermove",e=>{const r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;sc.style.setProperty("--ry",(x*34)+"deg");sc.style.setProperty("--rx",(-y*22)+"deg")});
+ st.addEventListener("pointerleave",()=>{sc.style.setProperty("--ry","0deg");sc.style.setProperty("--rx","0deg")});
+ let t=299;setInterval(()=>{t=t<=0?299:t-1;$("demoTimer").textContent=fmt(t)},1000);
+ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
+  document.addEventListener("pointermove",e=>{const t=e.target.closest&&e.target.closest(".tilt");if(!t)return;const r=t.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;t.style.transform=`perspective(900px) rotateX(${(.5-py)*9}deg) rotateY(${(px-.5)*11}deg) translateZ(6px)`;t.style.setProperty("--mx",px*100+"%");t.style.setProperty("--my",py*100+"%")});
+  document.addEventListener("pointerout",e=>{const t=e.target.closest&&e.target.closest(".tilt");if(t&&!t.contains(e.relatedTarget))t.style.transform=""});
+ }
+ $("brand").onclick=()=>{if(!currentUser)show("landing")};
+})();
+
+</script></body></html>
